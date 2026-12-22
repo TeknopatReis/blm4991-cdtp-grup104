@@ -5,6 +5,8 @@
 
 > Bu depo, projenin **22 Aralık 2026** itibarıyla doğrulanmış donanım/yazılım durumunu, tüm kaynak kodlarını, adım adım kurulum ve kalibrasyon adımlarını, yaşanmış arızaların çözümlerini ve kalan işleri **hiçbir ayrıntıyı atlamadan** ekip arkadaşlarına devretmek amacıyla hazırlanmıştır.
 
+> **Hızlı El Kitabı (PDF):** Tüm devre/bağlantı şemaları, pin haritaları, `3S` güç/BMS, eldiven, kalan sensörler, `38 kHz` şarj istasyonu, PID şeması ve `CDTP-PID` web panel bilgileri tek dosyada: **[BLM4991_Sistem_ve_Baglanti_El_Kitabi.pdf](BLM4991_Sistem_ve_Baglanti_El_Kitabi.pdf)** *(14 sayfa, v2.0 — 22.12.2026)*.
+
 ---
 
 ## 1. Hızlı Durum Özeti (`Ö1`–`Ö5`)
@@ -31,6 +33,7 @@
 ```text
 blm4991-cdtp-repo/
 ├── README.md                              # Ana giriş ve hızlı başlangıç
+├── BLM4991_Sistem_ve_Baglanti_El_Kitabi.pdf # 14 sf. güncel (v2.0, 22.12) SVG bağlantı şemalı PDF el kitabı
 ├── .gitignore                             # Derleme / IDE / OS geçici dosyaları
 ├── rapor/
 │   └── BLM4991_SALIH_CALISMA_RAPORU.md    # 25 Aralık Sonuç Raporu için tam teknik rapor
@@ -58,7 +61,7 @@ blm4991-cdtp-repo/
 └── referans/
     ├── ble-protokol.md                    # BLM ekibi BLE Protokolü v1 kesin sözleşmesi
     ├── PROJE_DEVIR_BELGESI.md             # KOM (Yağız) orijinal devir belgesi (şasi/jant/şartname)
-    └── BLM4991_Baglanti_El_Kitabi.pdf     # 18 sf. SVG şemalı bağlantı el kitabı
+    └── BLM4991_Baglanti_El_Kitabi.pdf     # 18.12 tarihli ilk sürüm PDF el kitabı (arşiv referansı)
 ```
 
 ---
