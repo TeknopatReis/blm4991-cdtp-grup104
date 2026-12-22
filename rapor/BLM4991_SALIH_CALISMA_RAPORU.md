@@ -34,6 +34,25 @@ Proje başında **WP4** (eldiven elektroniği, `ESP-NOW` kablosuz bağlantı, `1
 - **BLM BLE Protokolü v1 (`16 B` Notify @ `1 Hz`):** `4c1d0001/02/03-7a5e-4c8b-9e10-cd7b20261040`, `version = 1`, `tilt_cdeg` (göreli eğim, `0.00° = dik`), `battery_mv`, `battery_pct`, `mode (0..5)`, `last_cmd`, binary komutlar `0x01/0x02/0x03/0x10`.
 - **Doğrulanmış Kontrol Sabitleri:** `Kp = 38.0`, `Ki = 30.0`, `Kd = 1.2`, `Kv = 0.14`, `Kx = 0.02`, `oluBolge = 30.0`, `maxPwm = 255`, `Kyaw = 1.5`, `K_YAW_D = 0.06`, `DRIVE_CRUISE_CMS = 20.0 cm/s`, `TURN_RATE_DPS = 55.0 °/s`, `MAX_ACCEL_CMS2 = 25.0 cm/s²`, `DIS_SINIR_DEG = 4.5°`.
 
+### 2.4 Wi-Fi Web Kontrol ve Kalibrasyon Paneli (`CDTP-PID`)
+Robot, ek bir bilgisayar veya USB kablosu gerektirmeden telefon/dizüstü tarayıcısından ayar ve canlı kontrol yapılabilmesi için dahili bir Wi-Fi erişim noktası (`SoftAP`) ve web sunucusu yayınlar:
+
+| Bilgi | Değer |
+| :--- | :--- |
+| **Wi-Fi Ağ Adı (SSID)** | `CDTP-PID` |
+| **Wi-Fi Şifresi** | `12345678` |
+| **Web Panel Adresi (URL)** | `http://192.168.4.1` |
+| **Wi-Fi Kanalı / Modu** | `Kanal 1` (`WIFI_AP_STA` — `ESP-NOW` ve `BLE` ile aynı anda aktif) |
+
+| Yazılım | Panel İçeriği ve Başlıca İşlevler |
+| :--- | :--- |
+| **`robot_esp32.ino`** *(Ana Entegre Yazılım)* | `ACİL DURDUR / DEVAM ET`, **`Denge Açısı Al (o)`**, **`Konum / Yaw Sıfırla`**, **`Kalıcı Kaydet (Flash / NVS)`**, **`Kod Varsayılanı`**; canlı `Ham Pitch`, `Göreli Eğim`, `hedefAci`, `Konum`, `Hız`, `Yaw`, `Batarya`, `Eldiven (ESP-NOW)`, `BLE / NVS` kartları; `hedefAci`, `Kp`, `Kd`, `Ki`, `Kv`, `Kx`, `oluBolge`, `maxPwm`, `Kyaw`, `Hız cm/s` ince ayarı (`250 ms` yenileme). |
+| **`denge_pid_ayar.ino`** *(RC Test & Grafik)* | Yukarıdaki PID ayarlarına ek olarak **`Motor İzni (a)`**, **`Gyro Kalibre (c)`**, basılı tutmalı RC yön tuşları (**`WASD` / Ok / `Space` acil stop**), `+50cm / +1m / ±90°` hazır manevra butonları ve **2 adet canlı `10 Hz` `<canvas>` grafiği** (`Açı / Hedef / Çıkış÷10` ve `Hız / İvme÷3`, `Son 12 sn`, `Duraklat / Temizle`). |
+
+**Hızlı Kullanım:** Telefon veya bilgisayardan `CDTP-PID` ağına `12345678` şifresiyle bağlanın → tarayıcıda `http://192.168.4.1` adresini açın → robotu dik tutup **`Denge Açısı Al (o)`** tuşuna basın → değerden memnunsanız **`Kalıcı Kaydet (Flash)`** ile kalıcı hale getirin *(mobil veri açıksa telefonun "İnternet yok" uyarısında bu ağda kal seçeneğini onaylayın)*.
+
+> Not: `CDTP-PID` / `12345678` yalnızca yerel lab/demo kullanımı içindir (`config.h` → `WIFI_AP_SSID` / `WIFI_AP_PASS`). Kalıcı şifre değişikliği gerekirse `config.h` dosyasından güncellenir.
+
 ---
 
 ## 3. Doğrulanmış Test Sonuçları ve Başarım Ölçütleri

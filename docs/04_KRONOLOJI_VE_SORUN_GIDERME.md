@@ -29,7 +29,7 @@ Bu belge, `08–22 Aralık 2026` arasında yapılan tüm doğrulanmış testleri
 - **`14.12`:** Eldiven teslim alındı (klasik `ESP32`, `GPIO21/22`), 3'lü test `%0,00` kayıpla geçti. İlk 2 kat kuruldu; `BTS7960B (HW-039)` soğutucuların alta bakacağı düzeltildi.
 - **`18.12`:** Eldiven güç kiti (`PX502535 400mAh Li-Po`, `HW-373 TP4056`, `9816 5V Boost`) teslim alındı; `18 sf.` SVG şemalı `BLM4991_Baglanti_El_Kitabi.pdf` oluşturuldu.
 - **`19.12`:** Salih Core 1 PID kısmını devraldı; `donanim_test.ino` ve `denge_pid_ayar.ino` yazıldı, `Test B–E` sabitleri ölçüldü.
-- **`20–21.12`:** IR/switch montajı PID sonrasına bırakıldı; breadboard küçültüldü; ilk zemin dengesi alındı; `denge_pid_ayar.ino`'ya Wi-Fi Web Panel (`CDTP-PID`) ve `GPIO35` ADC eklendi; `3S` BMS uyandırıldı, `100k/27k+47nF` ve `MP1584 5.00 V` doğrulandı.
+- **`20–21.12`:** IR/switch montajı PID sonrasına bırakıldı; breadboard küçültüldü; ilk zemin dengesi alındı; `denge_pid_ayar.ino`'ya Wi-Fi Web Panel (`CDTP-PID` / `12345678` → `http://192.168.4.1`, `Kanal 1`) ve `GPIO35` ADC eklendi; `3S` BMS uyandırıldı, `100k/27k+47nF` ve `MP1584 5.00 V` doğrulandı.
 - **`21.12` (Eldiven):** `ESP32-C3 SuperMini` lehim sırasında küçük SMD direnç kaybettiği için klasik `ESP32 Dev Kit` (`68:09:47:57:EB:0C`) ile devam kararı alındı.
 - **`22.12` (Gece–Akşam):** Acil stop `P+ NC` bağlandı, kablosuz `44 sn` denge + itme testi geçti; `K_yaw` ve 2 aşamalı fren eklendi. İlk `MPU6050` `12V` temasıyla yandı (ESP32 kurtuldu), yedek `MPU6050` takıldı (`PID_TARGET_DEG = 6.30°`). RC kumandalı grafikli panelde `77 sn` tam sürüş geçti. `robot_esp32.ino` + `config.h` + Wi-Fi/NVS tek yazılımda birleştirildi; `CDTP-Izleme-0.3.0-arm64.apk` alındı.
 
