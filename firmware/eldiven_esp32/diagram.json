@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "author": "Salih Furkan Aydin — BLM4991 Grup 104 WP4 (Eldiven)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu",
+      "top": -120,
+      "left": 210,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_bat",
+      "top": -90,
+      "left": -185,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_stat",
+      "top": -10,
+      "left": 205,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_stat",
+      "top": -30,
+      "left": 295,
+      "attrs": { "color": "blue", "label": "GLOVE_STAT_GPIO23" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "imu:VCC", "esp:3V3", "red", [] ],
+    [ "imu:GND", "esp:GND.1", "black", [] ],
+    [ "imu:SDA", "esp:21", "green", [] ],
+    [ "imu:SCL", "esp:22", "yellow", [] ],
+
+    [ "pot_bat:VCC", "esp:3V3", "red", [] ],
+    [ "pot_bat:GND", "esp:GND.1", "black", [] ],
+    [ "pot_bat:SIG", "esp:34", "orange", [] ],
+
+    [ "esp:23", "r_stat:1", "blue", [] ],
+    [ "r_stat:2", "led_stat:A", "blue", [] ],
+    [ "led_stat:C", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

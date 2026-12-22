@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "author": "Salih Furkan Aydin — BLM4991 Grup 104 WP4",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu",
+      "top": -125,
+      "left": 210,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_bat",
+      "top": -130,
+      "left": -185,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_chg",
+      "top": 20,
+      "left": -185,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_box",
+      "top": 170,
+      "left": -165,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_dock",
+      "top": 170,
+      "left": 225,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_en",
+      "top": 60,
+      "left": 205,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_en",
+      "top": 40,
+      "left": 295,
+      "attrs": { "color": "green", "label": "MOTOR_EN_GPIO4" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_stat",
+      "top": -30,
+      "left": 205,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_stat",
+      "top": -50,
+      "left": 295,
+      "attrs": { "color": "blue", "label": "STATUS_GPIO23" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "imu:VCC", "esp:3V3", "red", [] ],
+    [ "imu:GND", "esp:GND.1", "black", [] ],
+    [ "imu:SDA", "esp:21", "green", [] ],
+    [ "imu:SCL", "esp:22", "yellow", [] ],
+
+    [ "pot_bat:VCC", "esp:3V3", "red", [] ],
+    [ "pot_bat:GND", "esp:GND.1", "black", [] ],
+    [ "pot_bat:SIG", "esp:35", "orange", [] ],
+
+    [ "pot_chg:VCC", "esp:3V3", "red", [] ],
+    [ "pot_chg:GND", "esp:GND.2", "black", [] ],
+    [ "pot_chg:SIG", "esp:34", "purple", [] ],
+
+    [ "sw_box:1", "esp:GND.2", "black", [] ],
+    [ "sw_box:2", "esp:13", "blue", [] ],
+
+    [ "sw_dock:1", "esp:GND.2", "black", [] ],
+    [ "sw_dock:2", "esp:18", "cyan", [] ],
+
+    [ "esp:4", "r_en:1", "green", [] ],
+    [ "r_en:2", "led_en:A", "green", [] ],
+    [ "led_en:C", "esp:GND.3", "black", [] ],
+
+    [ "esp:23", "r_stat:1", "blue", [] ],
+    [ "r_stat:2", "led_stat:A", "blue", [] ],
+    [ "led_stat:C", "esp:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}

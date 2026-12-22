@@ -1,0 +1,22 @@
+# Arduino & ESP32 build outputs
+build/
+*.bin
+*.elf
+*.map
+*.hex
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary / logs
+*.log
+*.tmp
+__pycache__/
