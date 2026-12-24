@@ -31,7 +31,7 @@ Bu belge, `08–22 Aralık 2026` arasında yapılan tüm doğrulanmış testleri
 - **`19.12`:** Salih Core 1 PID kısmını devraldı; `donanim_test.ino` ve `denge_pid_ayar.ino` yazıldı, `Test B–E` sabitleri ölçüldü.
 - **`20–21.12`:** IR/switch montajı PID sonrasına bırakıldı; breadboard küçültüldü; ilk zemin dengesi alındı; `denge_pid_ayar.ino`'ya Wi-Fi Web Panel (`CDTP-PID` / `12345678` → `http://192.168.4.1`, `Kanal 1`) ve `GPIO35` ADC eklendi; `3S` BMS uyandırıldı, `100k/27k+47nF` ve `MP1584 5.00 V` doğrulandı.
 - **`21.12` (Eldiven):** `ESP32-C3 SuperMini` lehim sırasında küçük SMD direnç kaybettiği için geçici olarak klasik `ESP32 Dev Kit` (`68:09:47:57:EB:0C`) ile devam edildi.
-- **`24.12` (Eldiven):** Aktif eldiven **`ESP32-S3 SuperMini`** (`SDA=GPIO12`, `SCL=GPIO13`, `MAC: E0:72:A1:E9:F8:78`) üzerine geçirildi ve IMU + otomatik kalibrasyon doğrulandı (`robot_esp32/config.h` güncellendi).
+- **`24.12` (Eldiven):** `ESP32-S3 SuperMini` (`SDA=GPIO12`, `SCL=GPIO13`, `MAC: E0:72:A1:E9:F8:78`) üzerine geçirilip denendi ancak aşırı ısınma ve çalışma sonrası donma yaptığı için kararlı çalışan **klasik `ESP32 Dev Kit`'e (`68:09:47:57:EB:0C`, `GPIO21/22`) geri dönüldü**.
 - **`22.12` (Gece–Akşam):** Acil stop `P+ NC` bağlandı, kablosuz `44 sn` denge + itme testi geçti; `K_yaw` ve 2 aşamalı fren eklendi. İlk `MPU6050` `12V` temasıyla yandı (ESP32 kurtuldu), yedek `MPU6050` takıldı (`PID_TARGET_DEG = 6.30°`). RC kumandalı grafikli panelde `77 sn` tam sürüş geçti. `robot_esp32.ino` + `config.h` + Wi-Fi/NVS tek yazılımda birleştirildi; `CDTP-Izleme-0.3.0-arm64.apk` alındı.
 
 ---
@@ -52,7 +52,7 @@ Bu belge, `08–22 Aralık 2026` arasında yapılan tüm doğrulanmış testleri
 | **Derleme: `'g_stateMux' was declared 'extern' and later 'static'`** | `shared_state.h` `extern` tanımı ile `robot_esp32.ino` `static` çakıştı | `static` anahtar kelimesi kaldırıldı (`robot_esp32.ino` satır 37) |
 | **Derleme: Flash `%100+` dolu** | `NimBLE + Wi-Fi + ESP-NOW + Web` `1.3 MB` varsayılan bölümü aşar | Arduino IDE → **`Tools → Partition Scheme → Huge APP (3MB No OTA/1MB SPIFFS)`** |
 | **Derleme: `expected unqualified-id before numeric constant` (`denge_pid_ayar`)** | En üst yorum satırı `20\n0 Hz` olarak bölünmüştü | Tek satır yorum olarak birleştirildi |
-| **`ESP32-C3` eldivende direnç kayboldu** | Lehim sırasında SMD direnç koptu | Aktif eldiven **`ESP32-S3 SuperMini`** (`GPIO12/13`, `E0:72:A1:E9:F8:78`) ile sürüyor *(yedek: klasik ESP32)* |
+| **`ESP32-C3` / `S3 SuperMini` eldiven sorunu** | C3'te direnç koptu · S3 SuperMini ısınıp bir süre sonra donuyor | Aktif eldiven güvenilir **klasik `ESP32 Dev Kit`** (`GPIO21/22`, `68:09:47:57:EB:0C`) ile sürüyor |
 | **`ESP32-S3` sadece `ESP-ROM:...` yazıyor / `exit status 2`** | Kart yükleme modunda değil veya `USB CDC` / `Flash Mode` yanlış | `BOOT` basılı tut + `RST` bas bırak + yeni `COM` port seç; **`USB CDC On Boot: Enabled`**, `DIO 80MHz`, `PSRAM: Disabled` |
 | **`TP4056` `400 mAh` pilde aşırı ısınma riski** | `HW-373` `R3 = 122` (`1.2 kΩ = 1 A`) | `R3 ≥ 4.7 kΩ` (`~255 mA`) yapılmadan veya `1000+ mAh` pile geçilmeden şarj etme |
 | **Android `ScanFilter` robotu bulamıyor (`NimBLE 2.x`)** | `31 B` reklam paketinde hem isim hem 128-bit UUID sığmıyor | Birincil reklamda `Service UUID`, `ScanResponse`'ta `CDTP-ROBOT` adı yayınlanır (`robot_esp32.ino`) |

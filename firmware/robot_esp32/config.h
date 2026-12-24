@@ -33,9 +33,9 @@
 // 1 = Yalnizca asagidaki GLOVE_MAC_BYTES adresinden gelen paketler kabul edilir (Proje Pazari)
 #define STRICT_GLOVE_MAC        1
 
-// 24.12.2026 fiziksel ESP32-S3 SuperMini eldiven WiFi MAC: E0:72:A1:E9:F8:78
-// (Onceki klasik ESP32 yedek MAC: 68:09:47:57:EB:0C)
-#define GLOVE_MAC_BYTES         { 0xE0, 0x72, 0xA1, 0xE9, 0xF8, 0x78 }
+// 14.12.2026 fiziksel klasik ESP32 Dev Kit eldiven WiFi MAC: 68:09:47:57:EB:0C
+// (24.12'de denenen ESP32-S3 SuperMini isinma/donma yaptigi icin klasik ESP32'ye donuldu: E0:72:A1:E9:F8:78)
+#define GLOVE_MAC_BYTES         { 0x68, 0x09, 0x47, 0x57, 0xEB, 0x0C }
 
 // ============================================================================
 // Kesin Robot ESP32-WROOM-32D Pin Haritasi (dersler/BLM4991-cdtp.md ile eslesik)

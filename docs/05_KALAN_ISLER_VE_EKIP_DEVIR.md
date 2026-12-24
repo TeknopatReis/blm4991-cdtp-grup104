@@ -15,10 +15,10 @@ Bu belge, `22 Aralık 2026` itibarıyla henüz tamamlanmamış donanım, sensör
 4. **3'lü Canlı Sürüş & `CDTP-Izleme-0.3.0` APK Doğrulaması (`Ö2` + `Ö4`):**
    - `CDTP-Izleme-0.3.0-arm64.apk` ile gerçek dengede giden robot + eldiven sürüş testi + telefon kamerasıyla ArUco/hareket takibi ve SHA-256 rapor çıktısı alınacak.
 5. **Eldiven Kutu & Şarj Güvenliği:**
-   - Aktif eldiven **`ESP32-S3 SuperMini`** (`GPIO12/13`, `MAC: E0:72:A1:E9:F8:78`) ile güncellendi; robot (`Şakir`) Yiğit'teyken güncel `robot_esp32/config.h` robot ESP'sine yeniden yüklenmeli.
+   - Aktif eldiven güvenilir **klasik `ESP32 Dev Kit`** (`GPIO21/22`, `MAC: 68:09:47:57:EB:0C`) ile sürüyor *(`24.12`'de denenen `S3 SuperMini` ısınma/donma yaptığı için iptal edildi)*.
    - `HW-373 (TP4056)` `R3` direnci **`≥ 4.7 kΩ`** yapılmalı (veya **`1000+ mAh` pil** kullanılmalı).
    - `TP4056 OUT+` ile `9816 Boost VIN+` arasına **kesici anahtar veya sök-tak jumper** eklenecek.
-   - *(Tekrar yedek klasik `ESP32`'ye dönülürse `config.h` → `GLOVE_MAC_BYTES` `68:09:47:57:EB:0C` olarak geri alınır.)*
+   - *(Başka kart denenirse: yeni MAC okunup `robot_esp32/config.h` → `GLOVE_MAC_BYTES` güncellenir.)*
 
 ---
 

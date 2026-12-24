@@ -78,18 +78,18 @@ Robot şasisinde mini breadboard sığmadığı için küçültülmüş breadboa
 
 ---
 
-## 4. Eldiven Donanımı (`ESP32-S3 SuperMini` — Aktif · Klasik `ESP32`/`C3` Uyumlu)
+## 4. Eldiven Donanımı (`ESP32` Klasik — Aktif · `S3`/`C3` Yedek Dal)
 
-### 4.1 Aktif Çalışan Eldiven: `ESP32-S3 SuperMini` (`MAC: E0:72:A1:E9:F8:78`)
-| IMU Pini (`GY-87` veya `GY-521`) | `ESP32-S3 SuperMini` Pini | Klasik `ESP32` (Yedek) | Not |
-| :--- | :--- | :--- | :--- |
-| `VCC` (`GY-87`'de `VCC_IN`) | **`3V3`** | `3V3` | Kesinlikle `3.3V` (`5V` değil!) |
-| `GND` | **`GND`** | `GND` | Ortak toprak |
-| `SDA` | **`GPIO12`** | `GPIO21` | `eldiven_esp32.ino` `CONFIG_IDF_TARGET_ESP32S3` dalı *(strapping dışı)* |
-| `SCL` | **`GPIO13`** | `GPIO22` | `eldiven_esp32.ino` `CONFIG_IDF_TARGET_ESP32S3` dalı |
-| *(Opsiyonel)* Durum LED'i | Kapalı (`ENABLE_STATUS_LED=0`) | `GPIO23 + 220 Ω` | `S3 SuperMini` LED'i `WS2812 GPIO48` olduğu için S3'te kapalı |
-| *(Opsiyonel)* Pil ADC | `GPIO1` (`ADC1`) | `GPIO34` (`100k/100k`) | Şu an `ENABLE_BAT_ADC = 0` |
-| Buton | Yok | Yok | `ENABLE_CALIB_BTN = 0` (açılışta `0.5 sn` oto-kalibrasyon) |
+### 4.1 Aktif Çalışan Eldiven: Klasik `ESP32 Dev Kit` (`MAC: 68:09:47:57:EB:0C`)
+| IMU Pini (`GY-87` veya `GY-521`) | Klasik `ESP32` Pini (Aktif) | Not |
+| :--- | :--- | :--- |
+| `VCC` (`GY-87`'de `VCC_IN`) | **`3V3`** | Kesinlikle `3.3V` (`5V` değil!) |
+| `GND` | **`GND`** | Ortak toprak |
+| `SDA` | **`GPIO21`** | `eldiven_esp32.ino` `#else` dalı |
+| `SCL` | **`GPIO22`** | `eldiven_esp32.ino` `#else` dalı |
+| *(Opsiyonel)* Durum LED'i | `GPIO23` + `220 Ω` | `ENABLE_STATUS_LED = 1` |
+| *(Opsiyonel)* Pil ADC | `GPIO34` (`100k/100k`) | Şu an `ENABLE_BAT_ADC = 0` |
+| Buton | Yok | `ENABLE_CALIB_BTN = 0` (açılışta `0.5 sn` oto-kalibrasyon) |
 
 ### 4.2 `GY-87` (10-DOF) Yön Kuralı (Sağ El Sırtı)
 - **Çipler YUKARI**, **`X` oku parmak uçlarına**, **8'li pin sırası bileğe** bakar (`Y` oku başparmağa).
@@ -108,7 +108,6 @@ Robot şasisinde mini breadboard sığmadığı için küçültülmüş breadboa
 - **KRİTİK ŞARJ UYARISI:** `HW-373` kartında `R3 = 122` (`1.2 kΩ = 1 A`) lehimlidir. **`400 mAh` pil `1 A` (`2.5C`) ile şarj edilmez!** `R3 ≥ 4.7 kΩ` (`~255 mA`) yapılmadan veya `1000+ mAh` pile geçilmeden şarj kablosu takılmamalıdır.
 - Pertinaks altı pilin yumuşak kılıfına değmeden önce **en az 2 kat elektrik/köpük bantla** yalıtılmalıdır.
 
-### 4.4 Kart Notları (`Klasik ESP32` & `ESP32-C3 SuperMini`)
-- `eldiven_esp32.ino` içinde **üç kart dalı** da aynı dosyada desteklenir: `ESP32-S3 SuperMini` (aktif, `GPIO12/13`), `ESP32-C3 SuperMini` (`G · 3V3 · GPIO4=SCL · GPIO3=SDA`, `LED=GPIO8`) ve klasik `ESP32` (`GPIO21/22`, önceki test MAC `68:09:47:57:EB:0C`).
-- `21.12`'de lehim sırasında `C3 SuperMini` üzerinde küçük bir SMD direnç kaybolmuş, `14–22.12` arası klasik `ESP32` ile sürülmüş, `24.12`'de ise aktif eldiven **`ESP32-S3 SuperMini` (`E0:72:A1:E9:F8:78`)** ile doğrulanmıştır.
-- Tekrar kart değiştirilirse yeni Wi-Fi MAC okunup `robot_esp32/config.h → GLOVE_MAC_BYTES` güncellenmelidir.
+### 4.4 Kart Notları (`ESP32-S3 SuperMini` & `ESP32-C3 SuperMini`)
+- `eldiven_esp32.ino` içinde **üç kart dalı** da desteklenir: klasik `ESP32 Dev Kit` (aktif, `GPIO21/22`), `ESP32-S3 SuperMini` (`GPIO12/13`, `E0:72:A1:E9:F8:78`) ve `ESP32-C3 SuperMini` (`G · 3V3 · GPIO4=SCL · GPIO3=SDA`, `LED=GPIO8`).
+- `21.12`'de lehimde `C3 SuperMini` direnci kaybolduğu için klasik `ESP32` kullanılmış; `24.12`'de denenen `ESP32-S3 SuperMini` (`E0:72:A1:E9:F8:78`) ise aşırı ısınma ve çalışma sonrası donma yaptığı için **kalıcı olarak güvenilir klasik `ESP32 Dev Kit`'e (`68:09:47:57:EB:0C`) dönülmüştür.**
