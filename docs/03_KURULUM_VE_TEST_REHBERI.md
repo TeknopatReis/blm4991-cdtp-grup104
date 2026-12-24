@@ -20,7 +20,8 @@ Bu rehber, sıfırdan gelen bir ekip üyesinin kodu derleyip yüklemesini, donan
 | Firmware | Board | Partition Scheme | Ek Ayar |
 | :--- | :--- | :--- | :--- |
 | **`robot_esp32`** | `ESP32 Dev Module` | **`Huge APP (3MB No OTA/1MB SPIFFS)`** *(ZORUNLU — %90 Flash sınırı!)* | Upload Speed `921600` (sorun olursa `115200`) |
-| **`eldiven_esp32` (Klasik ESP32)** | `ESP32 Dev Module` | `Default 4MB` | — |
+| **`eldiven_esp32` (`ESP32-S3 SuperMini` — Aktif)** | `ESP32S3 Dev Module` | `Default 4MB with spiffs` | **`USB CDC On Boot: Enabled`**, `DIO 80MHz`, `PSRAM: Disabled` *(ilk yüklemede `BOOT+RST`)* |
+| **`eldiven_esp32` (Klasik ESP32 — Yedek)** | `ESP32 Dev Module` | `Default 4MB` | — |
 | **`eldiven_esp32` (ESP32-C3 Mini)** | `ESP32C3 Dev Module` | `Default 4MB` | **`USB CDC On Boot: Enabled`** |
 | **`denge_pid_ayar` / `donanim_test`** | `ESP32 Dev Module` | `Default 4MB` | — |
 
@@ -43,7 +44,7 @@ Bu rehber, sıfırdan gelen bir ekip üyesinin kodu derleyip yüklemesini, donan
 | `TEKER_ARASI_CM` | `19.5f` | `22 cm` dış genişlik / `2.7 cm` lastik → merkezler arası |
 | `BAT_DIV_RATIO` | `4.55f` | `11.47 V` (multimetre) / `2.521 V` (`GPIO35` ADC) |
 | **Robot Wi-Fi MAC** | `A4:F0:0F:77:94:80` | `eldiven_esp32.ino` → `kRobotMac` |
-| **Eldiven Wi-Fi MAC** | `68:09:47:57:EB:0C` | `robot_esp32/config.h` → `GLOVE_MAC_BYTES` |
+| **Eldiven Wi-Fi MAC (`S3 SuperMini`)** | `E0:72:A1:E9:F8:78` | `robot_esp32/config.h` → `GLOVE_MAC_BYTES` *(eski klasik: `68:09:47:57:EB:0C`)* |
 
 ### Doğrulanmış Başlangıç PID & Hareket Seti (`22.12.2026`)
 - **`Kp = 38.0`** · **`Ki = 30.0`** · **`Kd = 1.2`** · **`Kv = 0.14`** · **`Kx = 0.02`**
@@ -71,8 +72,8 @@ Bu rehber, sıfırdan gelen bir ekip üyesinin kodu derleyip yüklemesini, donan
 6. Robotu düz zeminde tam dik tut, **`Ham Pitch (°)`** değerini gör → gerekirse **`Denge Açısı Al (o)`** ve **`Kalıcı Kaydet (Flash)`** bas.
 
 ### Eldiven Yükleme & 4 Yön Kontrolü
-1. `firmware/eldiven_esp32/eldiven_esp32.ino` dosyasını **`ESP32 Dev Module`** ile yükle.
-2. Eldiveni düz tutarak `EN (Reset)` bas → **`[WP5] Notr konum onaylandi -> hareket izni AKTIF`**.
+1. `firmware/eldiven_esp32/eldiven_esp32.ino` dosyasını **`ESP32S3 Dev Module`** (`USB CDC On Boot: Enabled`, `DIO 80MHz`, `PSRAM: Disabled`) ile yükle *(gerekirse `BOOT` basılı tut + `RST` bas bırak)*.
+2. Eldiveni düz tutarak `RST` bas → **`[WP5] Notr konum onaylandi -> hareket izni AKTIF`**.
 3. Öne/arkaya/sola/sağa eğerek `ILERI / GERI / SOLA / SAGA / DUR` çıktısını doğrula *(ters eksen olursa `PITCH_SIGN` / `ROLL_SIGN` `-1.0f`)*.
 4. Robot açıkken (yatık olsa bile) eldiven Seri Monitör'de `ack` sayacının **`~20/sn`** arttığını ve `STATS` yazınca **`Kayip=0.00%`** olduğunu doğrula.
 

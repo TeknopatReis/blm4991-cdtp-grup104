@@ -2,7 +2,7 @@
 // BLM4991 (CDTP) — Grup 104 — Eldiven ESP32 Firmware (WP4 + BME WP5)
 // 50 Hz IMU Okuma + Kalibrasyon/Notr Kilidi + Histerezis/Debounce
 // 20 Hz EldivenPaket (9 B) ESP-NOW TX + RobotAckPaket (6 B) RTT Olcumu
-// Uyumluluk: ESP32-C3 Mini (ESP32C3 Dev Module) ve Klasik ESP32 (WROOM-32)
+// Uyumluluk: ESP32-S3 SuperMini (ESP32S3 Dev Module), ESP32-C3 Mini ve Klasik ESP32
 // ============================================================================
 
 #include <Arduino.h>
@@ -30,10 +30,24 @@ static const uint8_t kRobotMac[6] = { 0xA4, 0xF0, 0x0F, 0x77, 0x94, 0x80 };
 
 // ============================================================================
 // Kart Turune Gore Otomatik Pin Haritasi
-// Arduino IDE -> Tools -> Board -> ESP32C3 Dev Module (veya Super Mini) secilirse
-// CONFIG_IDF_TARGET_ESP32C3 otomatik tanimlanir.
+// Arduino IDE -> Tools -> Board -> ESP32S3 / ESP32C3 / ESP32 Dev Module secilirse
+// CONFIG_IDF_TARGET_ESP32S3 veya CONFIG_IDF_TARGET_ESP32C3 otomatik tanimlanir.
 // ============================================================================
-#if defined(CONFIG_IDF_TARGET_ESP32C3)
+#if defined(CONFIG_IDF_TARGET_ESP32S3)
+  #define PIN_I2C_SDA       12  // ESP32-S3 SuperMini: SDA=GPIO12, SCL=GPIO13 (strapping disi)
+  #define PIN_I2C_SCL       13
+  #define PIN_CALIB_BTN     5
+  #define PIN_ADC_GLOVE_BAT 1   // ESP32-S3 ADC1: GPIO1..GPIO10
+  #define ENABLE_STATUS_LED 0   // S3 SuperMini'de yerlesik LED WS2812 RGB (GPIO48); GPIO23 yok
+  #define PIN_STATUS_LED    48
+
+  #if (PIN_I2C_SDA >= 26 && PIN_I2C_SDA <= 37) || (PIN_I2C_SCL >= 26 && PIN_I2C_SCL <= 37)
+    #error "ESP32-S3'te GPIO26-37 dahili Flash/PSRAM pinleridir!"
+  #endif
+  #if ENABLE_BAT_ADC && ((PIN_ADC_GLOVE_BAT < 1) || (PIN_ADC_GLOVE_BAT > 10))
+    #error "ESP32-S3'te Wi-Fi/ESP-NOW acikken yalnizca ADC1 (GPIO1-10) okunabilir!"
+  #endif
+#elif defined(CONFIG_IDF_TARGET_ESP32C3)
   #define PIN_I2C_SDA       3   // G, 3V3, 4, 3 ayni sirada ardışık ve strapping disi
   #define PIN_I2C_SCL       4
   #define PIN_CALIB_BTN     5
@@ -460,7 +474,7 @@ void setup() {
 #endif
 
   Serial.begin(115200);
-#if defined(CONFIG_IDF_TARGET_ESP32C3)
+#if defined(CONFIG_IDF_TARGET_ESP32C3) || defined(CONFIG_IDF_TARGET_ESP32S3)
   delay(1200);  // Native USB CDC acilisi icin bekleme
 #else
   delay(200);
@@ -469,7 +483,9 @@ void setup() {
   Serial.println();
   Serial.println(F("========================================================="));
   Serial.println(F(" BLM4991 (CDTP) Grup 104 — Eldiven WP4 + WP5 Firmware    "));
-#if defined(CONFIG_IDF_TARGET_ESP32C3)
+#if defined(CONFIG_IDF_TARGET_ESP32S3)
+  Serial.println(F(" Hedef Kart: ESP32-S3 SuperMini | I2C=GPIO12/13          "));
+#elif defined(CONFIG_IDF_TARGET_ESP32C3)
   Serial.println(F(" Hedef Kart: ESP32-C3 SuperMini | I2C=GPIO3/4 | LED=GPIO8 "));
 #else
   Serial.println(F(" Hedef Kart: Klasik ESP32  | I2C=GPIO21/22               "));

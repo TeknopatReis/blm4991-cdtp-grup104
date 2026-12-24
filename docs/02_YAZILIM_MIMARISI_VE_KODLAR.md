@@ -103,7 +103,7 @@ $$u = K_p \cdot \text{hata} + K_i \cdot \text{clamp}\!\left(\int \text{hata}\,dt
 | `WOKWI_SIM` | `0` | Gerçek donanım (`ESP-NOW + BLE + Web` aktif) |
 | `USE_NIMBLE` / `NIMBLE_LIB_MAJOR` | `1` / `2` | `NimBLE-Arduino 2.x` |
 | `ENABLE_PID_STUB` | **`0`** | Gerçek `200 Hz` PID aktif |
-| `STRICT_GLOVE_MAC` | **`1`** | Sadece `68:09:47:57:EB:0C` kabul edilir *(yeni eldiven gelirse `GLOVE_MAC_BYTES` güncellenir!)* |
+| `STRICT_GLOVE_MAC` | **`1`** | Sadece aktif `S3 SuperMini` (`E0:72:A1:E9:F8:78`) kabul edilir *(yedek klasik ESP32: `68:09:47:57:EB:0C`)* |
 | `BAT_DIVIDER_CONNECTED` | **`1`** | `< 9.6 V` hareket kilidi aktif |
 | `BAT_DIV_RATIO` | **`4.55f`** | `21.12` multimetre kalibrasyonu (`11.47 V / 2.521 V`) |
 | `BOX_SENSOR_PRESENT` | **`0`** | `DC171` (`GPIO13`) takılınca **`1`** yapılacak! |
